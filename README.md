@@ -1,6 +1,6 @@
 # Rachna — AI Cloud Infrastructure Design Agent
 
-> Built at Google I/O Hackathon 2025 · Vihayas Cloud Platform
+> Built at Google I/O Hackathon 2026 · Vihayas Cloud Platform
 
 Rachna is a conversational AI agent that designs production-ready cloud infrastructure from plain-English requirements. Describe what you're building; Rachna asks the right clarifying questions, then generates a validated IaC configuration, an architecture diagram, and a cross-provider cost comparison — all grounded in live pricing data.
 
@@ -156,7 +156,7 @@ Rachna depends on a running `sadhak-api` instance pointing at a populated `sadha
 
 | Concern | Choice |
 |---|---|
-| LLM | LiteLLM — model configurable via `LLM_MODEL` env var; tested with Gemini and Claude |
+| LLM | LiteLLM — model configurable via `LLM_MODEL` env var; powered by Google Gemini at the hackathon |
 | Agent loop | Custom `while True` in Python with iteration + repeat-tool guards |
 | API | FastAPI + uvicorn |
 | HTTP client | httpx (async) |
@@ -165,6 +165,17 @@ Rachna depends on a running `sadhak-api` instance pointing at a populated `sadha
 | UI components | `@vihayas-cloud/ui` |
 | Diagrams | Mermaid.js (browser-rendered SVG) |
 | Pricing data | Sadhak API (live Go service backed by Postgres) |
+
+## Google AI products used
+
+Rachna was built and demoed entirely on Google AI infrastructure:
+
+| Product | How it's used |
+|---|---|
+| **Google Gemini 2.5 Flash (Antigravity)** | The LLM powering the agent loop — handles multi-turn conversation, tool-use planning, schema generation, and architecture reasoning |
+| **Google AI Studio** | Used for API key management, model access, and live testing of prompts and tool-use flows during development |
+
+The agent is model-agnostic via LiteLLM, but Gemini 2.5 Flash Antigravity was the model used at the hackathon — its long context window and strong tool-use capability made it well-suited for the multi-step infrastructure design workflow.
 
 ---
 
@@ -256,4 +267,4 @@ google-io-hackathon/
 
 ## Team
 
-Built by the **Vihayas Cloud** team at Google I/O Hackathon 2025.
+Built by the **Vihayas Cloud** team at Google I/O Hackathon 2026.
