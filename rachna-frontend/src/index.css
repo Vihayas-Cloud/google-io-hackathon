@@ -1,0 +1,6 @@
+@import "@vihayas-cloud/tokens/fonts.css";
+@import "tailwindcss";
+@source "../node_modules/@vihayas-cloud/ui/dist";
+@import "@vihayas-cloud/tokens/tokens.css";
+@import "@vihayas-cloud/tokens/tailwind-theme.css";
+@plugin "tailwindcss-animate";
